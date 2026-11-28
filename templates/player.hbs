@@ -1,0 +1,25 @@
+<section class="cs-player">
+  <p class="cs-hint">{{localize "CHARSEL.Player.Intro"}}</p>
+  <div class="cs-cards">
+    {{#each cards}}
+    <article class="cs-card {{#if mine}}cs-selected{{/if}} {{#if taken}}cs-taken{{/if}}">
+      <img src="{{img}}" alt="{{name}}">
+      <div class="cs-card-body">
+        <h3>{{name}}</h3>
+        <p class="cs-desc">{{description}}</p>
+        {{#if taken}}<p class="cs-holder">{{localize "CHARSEL.Player.TakenBy" name=holderName}}</p>{{/if}}
+      </div>
+      <div class="cs-card-actions">
+        <button type="button" data-action="viewSheet" data-actor-id="{{actorId}}"><i class="fa-solid fa-file-lines"></i> {{localize "CHARSEL.Player.ViewSheet"}}</button>
+        {{#if mine}}
+          <button type="button" class="cs-active" data-action="deselect"><i class="fa-solid fa-check"></i> {{localize "CHARSEL.Player.Deselect"}}</button>
+        {{else}}
+          <button type="button" data-action="select" data-actor-id="{{actorId}}" {{#if taken}}disabled{{/if}}><i class="fa-solid fa-hand-pointer"></i> {{localize "CHARSEL.Player.Select"}}</button>
+        {{/if}}
+      </div>
+    </article>
+    {{else}}
+    <p class="cs-empty">{{localize "CHARSEL.Player.Empty"}}</p>
+    {{/each}}
+  </div>
+</section>

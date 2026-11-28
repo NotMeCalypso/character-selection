@@ -1,0 +1,46 @@
+/*
+ * Bundled theme fonts (all SIL Open Font License 1.1).
+ * Font files live in ../fonts/ - see fonts/README.md for the expected file names.
+ * Each face first tries a locally installed copy, then the bundled file; if neither
+ * exists the browser falls back to the next font in the theme's font stack.
+ */
+
+@font-face {
+  font-family: "Cinzel";
+  src: local("Cinzel"), url("../fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: local("Orbitron"), url("../fonts/Orbitron-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: local("Rajdhani Regular"), local("Rajdhani-Regular"), url("../fonts/Rajdhani-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: local("Rajdhani Bold"), local("Rajdhani-Bold"), url("../fonts/Rajdhani-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: local("Press Start 2P"), url("../fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

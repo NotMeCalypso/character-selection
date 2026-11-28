@@ -1,0 +1,33 @@
+/* Base functional layout only. Styling comes later. */
+.character-selection .cs-hint,
+.character-selection .cs-notice { margin: 0 0 0.5rem; }
+
+.character-selection .cs-entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.character-selection .cs-entry { display: flex; gap: 0.5rem; align-items: flex-start; }
+.character-selection .cs-entry img { width: 64px; height: 64px; object-fit: cover; flex: none; }
+.character-selection .cs-entry-body { flex: 1; }
+.character-selection .cs-entry-body h3 { margin: 0 0 0.25rem; }
+.character-selection .cs-entry-body textarea { width: 100%; resize: vertical; }
+.character-selection .cs-icon-button { flex: none; width: auto; }
+
+.character-selection .cs-add { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.character-selection .cs-add select { flex: 1; }
+.character-selection .cs-add button { width: auto; }
+
+.character-selection .cs-footer { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+
+.character-selection .cs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; }
+.character-selection .cs-cards .cs-empty { grid-column: 1 / -1; }
+.character-selection .cs-card { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--color-border-light-tertiary, #888); border-radius: 4px; }
+.character-selection .cs-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; flex: none; border: none; }
+.character-selection .cs-card-body { flex: 1; padding: 0.5rem 0.6rem; }
+.character-selection .cs-card-body h3 { margin: 0 0 0.25rem; }
+.character-selection .cs-desc { white-space: pre-wrap; margin: 0; }
+.character-selection .cs-holder { margin: 0.25rem 0 0; font-style: italic; }
+.character-selection .cs-card-actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.25rem; justify-content: center; padding: 0 0.6rem 0.6rem; }
+.character-selection .cs-card-actions button { width: auto; }
+.character-selection .cs-card.cs-selected { outline: 2px solid var(--color-border-highlight, #ff6400); }
+.character-selection .cs-card.cs-taken { opacity: 0.6; }
+
+.character-selection .cs-players ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.character-selection .cs-offline { opacity: 0.5; }

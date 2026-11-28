@@ -1,0 +1,432 @@
+/*
+ * Themes for Character Selection.
+ * The active theme adds `cs-themed` and `cs-theme-<id>` to each window's root element.
+ * Each theme only defines CSS variables (plus a few flourishes at the end of its block);
+ * the shared rules below turn those variables into the actual look.
+ * "default" adds no classes, so Foundry's own styling is used.
+ */
+
+/* ========================================================== */
+/*  Theme picker (GM windows)                                  */
+/* ========================================================== */
+
+.character-selection .cs-theme-picker { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
+.character-selection .cs-theme-picker select { flex: 1; max-width: 14rem; }
+
+/* ========================================================== */
+/*  Shared themed rules                                        */
+/* ========================================================== */
+
+.character-selection.cs-themed {
+  background: var(--cs-bg);
+  border: var(--cs-frame);
+  border-radius: var(--cs-frame-radius, 0);
+  box-shadow: var(--cs-frame-shadow, none);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+}
+
+.character-selection.cs-themed .window-header {
+  background: var(--cs-header-bg);
+  color: var(--cs-header-color);
+  border-bottom: var(--cs-header-border, none);
+  font-family: var(--cs-heading-font);
+  text-transform: var(--cs-transform, none);
+  letter-spacing: var(--cs-letter, normal);
+  font-style: var(--cs-heading-style, normal);
+}
+.character-selection.cs-themed .window-header .window-title,
+.character-selection.cs-themed .window-header button,
+.character-selection.cs-themed .window-header i {
+  color: inherit;
+  text-shadow: none;
+}
+
+.character-selection.cs-themed .window-content {
+  background: var(--cs-content-bg, transparent);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  padding: 0.75rem;
+}
+
+.character-selection.cs-themed h3 {
+  font-family: var(--cs-heading-font);
+  text-transform: var(--cs-transform, none);
+  letter-spacing: var(--cs-letter, normal);
+  font-style: var(--cs-heading-style, normal);
+  color: var(--cs-heading-color, var(--cs-accent));
+  text-shadow: var(--cs-heading-shadow, none);
+  border: none;
+}
+
+.character-selection.cs-themed .cs-hint,
+.character-selection.cs-themed .cs-notice,
+.character-selection.cs-themed .cs-empty { color: var(--cs-muted); }
+.character-selection.cs-themed .cs-holder { color: var(--cs-accent-2); }
+
+/* Cards */
+.character-selection.cs-themed .cs-card {
+  position: relative;
+  background: var(--cs-card-bg);
+  border: var(--cs-card-border);
+  border-radius: var(--cs-card-radius, 0);
+  box-shadow: var(--cs-card-shadow, none);
+  clip-path: var(--cs-card-clip, none);
+  color: var(--cs-text);
+}
+.character-selection.cs-themed .cs-card img {
+  border: var(--cs-img-border, none);
+  border-radius: var(--cs-img-radius, 0);
+  filter: var(--cs-img-filter, none);
+}
+.character-selection.cs-themed .cs-card.cs-selected {
+  outline: none;
+  border: var(--cs-selected-border, var(--cs-card-border));
+  background: var(--cs-selected-bg, var(--cs-card-bg));
+  box-shadow: var(--cs-selected-shadow, none);
+}
+.character-selection.cs-themed .cs-card.cs-taken { opacity: 0.55; filter: grayscale(0.6); }
+
+/* Buttons */
+.character-selection.cs-themed .window-content button {
+  background: var(--cs-btn-bg);
+  color: var(--cs-btn-color);
+  border: var(--cs-btn-border);
+  border-radius: var(--cs-btn-radius, 0);
+  box-shadow: var(--cs-btn-shadow, none);
+  clip-path: var(--cs-btn-clip, none);
+  font-family: var(--cs-heading-font);
+  text-transform: var(--cs-transform, none);
+  letter-spacing: var(--cs-letter, normal);
+  font-style: var(--cs-heading-style, normal);
+  padding: var(--cs-btn-padding, 0.3rem 0.8rem);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.character-selection.cs-themed .window-content button:hover:not(:disabled) {
+  background: var(--cs-btn-hover-bg, var(--cs-accent));
+  color: var(--cs-btn-hover-color, #000);
+  box-shadow: var(--cs-btn-hover-shadow, var(--cs-btn-shadow, none));
+}
+.character-selection.cs-themed .window-content button.cs-active {
+  background: var(--cs-accent-2);
+  color: var(--cs-btn-active-color, #000);
+  border-color: var(--cs-accent-2);
+}
+.character-selection.cs-themed .window-content button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Form fields */
+.character-selection.cs-themed textarea,
+.character-selection.cs-themed select {
+  background: var(--cs-field-bg);
+  color: var(--cs-text);
+  border: var(--cs-field-border);
+  border-radius: var(--cs-btn-radius, 0);
+  font-family: var(--cs-font);
+}
+.character-selection.cs-themed option { background: var(--cs-field-solid, #111); color: var(--cs-text); }
+
+/* ========================================================== */
+/*  Fantasy: parchment, gold trim, serif                       */
+/* ========================================================== */
+
+.character-selection.cs-theme-fantasy {
+  --cs-bg: linear-gradient(135deg, #f3e4b8, #d8bd83);
+  --cs-frame: 3px double #7a5a16;
+  --cs-frame-radius: 6px;
+  --cs-frame-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+  --cs-text: #3a2610;
+  --cs-muted: #6b5230;
+  --cs-accent: #7a5a16;
+  --cs-accent-2: #b8860b;
+  --cs-font: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --cs-heading-font: "Cinzel", "Trajan Pro", "Palatino Linotype", Georgia, serif;
+  --cs-letter: 0.03em;
+  --cs-header-bg: linear-gradient(180deg, #4a2f14, #2b1a0b);
+  --cs-header-color: #f3d98b;
+  --cs-header-border: 2px solid #b8860b;
+  --cs-heading-color: #5a3a12;
+  --cs-card-bg: rgba(255, 248, 224, 0.55);
+  --cs-card-border: 1px solid #8a6a1f;
+  --cs-card-radius: 4px;
+  --cs-card-shadow: inset 0 0 0 3px rgba(184, 134, 11, 0.18), 0 2px 5px rgba(0, 0, 0, 0.25);
+  --cs-img-border: 2px solid #7a5a16;
+  --cs-img-radius: 3px;
+  --cs-selected-border: 1px solid #b8860b;
+  --cs-selected-bg: rgba(255, 236, 170, 0.8);
+  --cs-selected-shadow: 0 0 0 2px #b8860b, 0 0 16px rgba(184, 134, 11, 0.8);
+  --cs-btn-bg: linear-gradient(#6a4521, #43290f);
+  --cs-btn-color: #f3d98b;
+  --cs-btn-border: 1px solid #b8860b;
+  --cs-btn-radius: 3px;
+  --cs-btn-hover-bg: linear-gradient(#b8860b, #8a6208);
+  --cs-btn-hover-color: #25140a;
+  --cs-btn-active-color: #25140a;
+  --cs-field-bg: rgba(255, 250, 232, 0.7);
+  --cs-field-border: 1px solid #8a6a1f;
+  --cs-field-solid: #f5e8c0;
+}
+
+/* ========================================================== */
+/*  Sci-Fi: holo-blue HUD, chamfered corners                   */
+/* ========================================================== */
+
+.character-selection.cs-theme-scifi {
+  --cs-bg:
+    linear-gradient(rgba(25, 211, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgba(25, 211, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 100%,
+    linear-gradient(180deg, #07121f, #030a14);
+  --cs-frame: 1px solid #19d3ff;
+  --cs-frame-shadow: 0 0 22px rgba(25, 211, 255, 0.35);
+  --cs-text: #cfeaff;
+  --cs-muted: #7fa6bd;
+  --cs-accent: #19d3ff;
+  --cs-accent-2: #5cffd9;
+  --cs-font: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --cs-heading-font: "Orbitron", "Eurostile", "Bank Gothic", "Segoe UI", sans-serif;
+  --cs-transform: uppercase;
+  --cs-letter: 0.1em;
+  --cs-header-bg: linear-gradient(90deg, #0b3a5c, #06121f);
+  --cs-header-color: #bff3ff;
+  --cs-header-border: 1px solid #19d3ff;
+  --cs-card-bg: linear-gradient(135deg, rgba(14, 56, 88, 0.65), rgba(5, 20, 35, 0.75));
+  --cs-card-border: 1px solid rgba(25, 211, 255, 0.55);
+  --cs-card-clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  --cs-img-border: 1px solid #19d3ff;
+  --cs-selected-border: 1px solid #5cffd9;
+  --cs-selected-bg: linear-gradient(135deg, rgba(25, 150, 200, 0.55), rgba(8, 40, 64, 0.8));
+  --cs-selected-shadow: inset 0 0 24px rgba(92, 255, 217, 0.35);
+  --cs-btn-bg: rgba(25, 211, 255, 0.1);
+  --cs-btn-color: #bff3ff;
+  --cs-btn-border: 1px solid #19d3ff;
+  --cs-btn-clip: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  --cs-btn-hover-bg: #19d3ff;
+  --cs-btn-hover-color: #031018;
+  --cs-btn-active-color: #031018;
+  --cs-field-bg: rgba(3, 16, 28, 0.8);
+  --cs-field-border: 1px solid rgba(25, 211, 255, 0.5);
+  --cs-field-solid: #06121f;
+}
+
+/* ========================================================== */
+/*  Cyberpunk: neon magenta / yellow, scanlines, glitch        */
+/* ========================================================== */
+
+.character-selection.cs-theme-cyberpunk {
+  --cs-bg:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #170a22, #06030a);
+  --cs-frame: 2px solid #ff2a6d;
+  --cs-frame-shadow: 0 0 0 1px #05d9e8, 0 0 24px rgba(255, 42, 109, 0.45);
+  --cs-text: #f4eefc;
+  --cs-muted: #b7a3d4;
+  --cs-accent: #ff2a6d;
+  --cs-accent-2: #fcee0a;
+  --cs-font: "Rajdhani", "Bahnschrift", "Consolas", "Courier New", monospace;
+  --cs-heading-font: "Rajdhani", "Bahnschrift", "Consolas", "Courier New", monospace;
+  --cs-transform: uppercase;
+  --cs-letter: 0.08em;
+  --cs-header-bg: #fcee0a;
+  --cs-header-color: #0a0610;
+  --cs-header-border: 2px solid #ff2a6d;
+  --cs-heading-color: #ffffff;
+  --cs-heading-shadow: 1px 0 #ff2a6d, -1px 0 #05d9e8;
+  --cs-card-bg: linear-gradient(135deg, rgba(255, 42, 109, 0.14), rgba(5, 217, 232, 0.07));
+  --cs-card-border: 1px solid #ff2a6d;
+  --cs-card-clip: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  --cs-img-border: 1px solid #05d9e8;
+  --cs-img-filter: contrast(1.1) saturate(1.2);
+  --cs-selected-border: 1px solid #fcee0a;
+  --cs-selected-bg: linear-gradient(135deg, rgba(252, 238, 10, 0.16), rgba(255, 42, 109, 0.18));
+  --cs-selected-shadow: inset 0 0 18px rgba(252, 238, 10, 0.35);
+  --cs-btn-bg: transparent;
+  --cs-btn-color: #05d9e8;
+  --cs-btn-border: 1px solid #05d9e8;
+  --cs-btn-clip: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  --cs-btn-hover-bg: #05d9e8;
+  --cs-btn-hover-color: #06030a;
+  --cs-btn-active-color: #06030a;
+  --cs-field-bg: rgba(0, 0, 0, 0.55);
+  --cs-field-border: 1px solid #ff2a6d;
+  --cs-field-solid: #120818;
+}
+.character-selection.cs-theme-cyberpunk .cs-card.cs-selected {
+  animation: cs-neon-pulse 1.8s ease-in-out infinite;
+}
+.character-selection.cs-theme-cyberpunk .cs-card.cs-selected h3::before { content: "// "; color: #fcee0a; }
+
+@keyframes cs-neon-pulse {
+  0%, 100% { box-shadow: inset 0 0 12px rgba(252, 238, 10, 0.25); }
+  50% { box-shadow: inset 0 0 26px rgba(252, 238, 10, 0.55); }
+}
+
+/* ========================================================== */
+/*  Fighting game: big italic name banners, red/yellow         */
+/* ========================================================== */
+
+.character-selection.cs-theme-fighting {
+  --cs-bg:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 8px, transparent 8px 22px),
+    radial-gradient(circle at 50% 0%, #5a0a0a, #160000 70%);
+  --cs-frame: 3px solid #ffd400;
+  --cs-frame-shadow: 0 0 0 2px #000, 0 6px 24px rgba(0, 0, 0, 0.7);
+  --cs-text: #ffffff;
+  --cs-muted: #f0c8c8;
+  --cs-accent: #ffd400;
+  --cs-accent-2: #ff2d2d;
+  --cs-font: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  --cs-heading-font: Impact, "Haettenschweiler", "Arial Black", sans-serif;
+  --cs-transform: uppercase;
+  --cs-letter: 0.04em;
+  --cs-heading-style: italic;
+  --cs-header-bg: linear-gradient(90deg, #d10000, #5a0000);
+  --cs-header-color: #ffffff;
+  --cs-header-border: 3px solid #ffd400;
+  --cs-heading-color: #ffffff;
+  --cs-heading-shadow: 2px 2px 0 #000;
+  --cs-card-bg: linear-gradient(180deg, #2a0606, #0e0000);
+  --cs-card-border: 3px solid #ffffff;
+  --cs-card-shadow: 4px 4px 0 #000;
+  --cs-selected-border: 3px solid #ffd400;
+  --cs-selected-bg: linear-gradient(180deg, #5a0a0a, #1a0000);
+  --cs-selected-shadow: 0 0 0 3px #ff2d2d, 0 0 20px #ff2d2d, 4px 4px 0 #000;
+  --cs-btn-bg: linear-gradient(#ffd400, #e09a00);
+  --cs-btn-color: #1a0000;
+  --cs-btn-border: 2px solid #000;
+  --cs-btn-clip: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  --cs-btn-hover-bg: #ffffff;
+  --cs-btn-hover-color: #c40000;
+  --cs-btn-active-color: #ffffff;
+  --cs-field-bg: rgba(0, 0, 0, 0.5);
+  --cs-field-border: 2px solid #ffd400;
+  --cs-field-solid: #1a0000;
+}
+/* Name banner over the bottom edge of the portrait (the card layout itself is shared by all themes) */
+.character-selection.cs-theme-fighting .cs-card-body { padding: 0 0.6rem 0.4rem; }
+.character-selection.cs-theme-fighting .cs-card-body h3 {
+  position: relative;
+  margin: -2.4rem -0.6rem 0.4rem;
+  padding: 0 1rem;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  background: linear-gradient(90deg, #d10000, #7a0000);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.character-selection.cs-theme-fighting .cs-desc { font-size: 0.9rem; }
+.character-selection.cs-theme-fighting .cs-card.cs-selected::after {
+  content: "★";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: #ffd400;
+  font-size: 1.6rem;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* ========================================================== */
+/*  JRPG: classic blue menu window, white border, ▶ cursor     */
+/* ========================================================== */
+
+.character-selection.cs-theme-jrpg {
+  --cs-bg: linear-gradient(180deg, #1b2bb5, #050a52);
+  --cs-frame: 3px solid #f2f2f2;
+  --cs-frame-radius: 10px;
+  --cs-frame-shadow: 0 0 0 2px #1b2bb5, 0 6px 20px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  --cs-text: #ffffff;
+  --cs-muted: #bcc7ff;
+  --cs-accent: #ffe36b;
+  --cs-accent-2: #ffe36b;
+  --cs-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --cs-heading-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --cs-letter: 0.02em;
+  --cs-header-bg: transparent;
+  --cs-header-color: #ffffff;
+  --cs-header-border: 2px solid rgba(255, 255, 255, 0.5);
+  --cs-heading-color: #ffffff;
+  --cs-heading-shadow: 2px 2px 0 #000;
+  --cs-card-bg: linear-gradient(180deg, #1530c8, #07107a);
+  --cs-card-border: 2px solid #f2f2f2;
+  --cs-card-radius: 8px;
+  --cs-card-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.4), 2px 2px 0 #000;
+  --cs-img-border: 2px solid #f2f2f2;
+  --cs-img-radius: 6px;
+  --cs-selected-border: 2px solid #ffe36b;
+  --cs-selected-bg: linear-gradient(180deg, #2a48e8, #0c1a9a);
+  --cs-selected-shadow: 0 0 0 2px #ffe36b, inset 0 0 0 2px rgba(0, 0, 0, 0.4);
+  --cs-btn-bg: linear-gradient(#2a3ad0, #0a1478);
+  --cs-btn-color: #ffffff;
+  --cs-btn-border: 2px solid #f2f2f2;
+  --cs-btn-radius: 6px;
+  --cs-btn-hover-bg: #ffe36b;
+  --cs-btn-hover-color: #000000;
+  --cs-btn-active-color: #000000;
+  --cs-field-bg: rgba(0, 0, 40, 0.6);
+  --cs-field-border: 2px solid #f2f2f2;
+  --cs-field-solid: #0a1478;
+}
+.character-selection.cs-theme-jrpg .window-content { text-shadow: 2px 2px 0 #000; }
+.character-selection.cs-theme-jrpg .window-content button:hover:not(:disabled),
+.character-selection.cs-theme-jrpg .window-content button.cs-active { text-shadow: none; }
+.character-selection.cs-theme-jrpg .cs-card.cs-selected h3 { color: #ffe36b; }
+.character-selection.cs-theme-jrpg .cs-card.cs-selected h3::before { content: "▶ "; color: #ffe36b; }
+
+/* ========================================================== */
+/*  Retro 8-bit: pixel borders, blocky buttons                 */
+/* ========================================================== */
+
+.character-selection.cs-theme-retro {
+  --cs-bg: #0f0f1b;
+  --cs-frame: 4px solid #ffffff;
+  --cs-frame-shadow: 0 0 0 4px #000, 8px 8px 0 4px #000;
+  --cs-text: #ffffff;
+  --cs-muted: #9aa0d0;
+  --cs-accent: #f8d800;
+  --cs-accent-2: #00c800;
+  --cs-font: "Press Start 2P", "Courier New", monospace;
+  --cs-heading-font: "Press Start 2P", "Courier New", monospace;
+  --cs-letter: 0.02em;
+  --cs-header-bg: #e52521;
+  --cs-header-color: #ffffff;
+  --cs-header-border: 4px solid #000;
+  --cs-heading-color: #f8d800;
+  --cs-heading-shadow: 2px 2px 0 #000;
+  --cs-card-bg: #1d1d3a;
+  --cs-card-border: 4px solid #ffffff;
+  --cs-card-shadow: 4px 4px 0 #000;
+  --cs-img-border: 4px solid #ffffff;
+  --cs-selected-border: 4px solid #f8d800;
+  --cs-selected-bg: #2d2d6a;
+  --cs-selected-shadow: 4px 4px 0 #000;
+  --cs-btn-bg: #3a3ad8;
+  --cs-btn-color: #ffffff;
+  --cs-btn-border: 3px solid #ffffff;
+  --cs-btn-shadow: 0 4px 0 #000;
+  --cs-btn-hover-bg: #f8d800;
+  --cs-btn-hover-color: #000000;
+  --cs-btn-active-color: #000000;
+  --cs-field-bg: #000000;
+  --cs-field-border: 3px solid #ffffff;
+  --cs-field-solid: #000000;
+}
+.character-selection.cs-theme-retro .window-header { font-size: 0.75rem; }
+.character-selection.cs-theme-retro .window-content { font-size: 0.72rem; line-height: 1.6; }
+.character-selection.cs-theme-retro h3 { font-size: 0.85rem; }
+.character-selection.cs-theme-retro .cs-card img { image-rendering: pixelated; }
+.character-selection.cs-theme-retro .window-content button { font-size: 0.65rem; }
+.character-selection.cs-theme-retro .cs-card.cs-selected h3::before {
+  content: "▶ ";
+  color: #00c800;
+  animation: cs-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cs-blink { to { visibility: hidden; } }
+
+/* ========================================================== */
+/*  Accessibility                                              */
+/* ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .character-selection .cs-card.cs-selected,
+  .character-selection .cs-card.cs-selected h3::before { animation: none !important; }
+}

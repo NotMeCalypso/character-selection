@@ -1,0 +1,43 @@
+<section class="cs-config">
+  <label class="cs-theme-picker">
+    <span>{{localize "CHARSEL.Theme.Label"}}</span>
+    <select class="cs-theme-select">
+      {{#each themes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+  {{#if active}}
+    <p class="cs-notice">{{localize "CHARSEL.Config.InProgress"}}</p>
+    <footer class="cs-footer">
+      <button type="button" data-action="openControl"><i class="fa-solid fa-gauge"></i> {{localize "CHARSEL.Config.OpenControl"}}</button>
+    </footer>
+  {{else}}
+    <p class="cs-hint">{{localize "CHARSEL.Config.Hint"}}</p>
+
+    <ol class="cs-entries">
+      {{#each entries}}
+      <li class="cs-entry" data-actor-id="{{actorId}}">
+        <img src="{{img}}" alt="{{name}}">
+        <div class="cs-entry-body">
+          <h3>{{name}}</h3>
+          <textarea rows="3" placeholder="{{localize 'CHARSEL.Config.DescriptionPlaceholder'}}">{{description}}</textarea>
+        </div>
+        <button type="button" class="cs-icon-button" data-action="remove" data-actor-id="{{actorId}}" data-tooltip="CHARSEL.Config.Remove"><i class="fa-solid fa-trash"></i></button>
+      </li>
+      {{else}}
+      <li class="cs-empty">{{localize "CHARSEL.Config.Empty"}}</li>
+      {{/each}}
+    </ol>
+
+    <div class="cs-add">
+      <select class="cs-add-select">
+        {{#each available}}<option value="{{id}}">{{label}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="add"><i class="fa-solid fa-plus"></i> {{localize "CHARSEL.Config.Add"}}</button>
+    </div>
+
+    <footer class="cs-footer">
+      <button type="button" data-action="save"><i class="fa-solid fa-floppy-disk"></i> {{localize "CHARSEL.Config.Save"}}</button>
+      <button type="button" data-action="start"><i class="fa-solid fa-play"></i> {{localize "CHARSEL.Config.Start"}}</button>
+    </footer>
+  {{/if}}
+</section>

@@ -1,0 +1,39 @@
+<section class="cs-gm">
+  <label class="cs-theme-picker">
+    <span>{{localize "CHARSEL.Theme.Label"}}</span>
+    <select class="cs-theme-select">
+      {{#each themes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+  <div class="cs-players">
+    <h3>{{localize "CHARSEL.GM.Players"}}</h3>
+    <ul>
+      {{#each players}}
+      <li class="{{#unless active}}cs-offline{{/unless}}">
+        <strong>{{name}}</strong>: {{#if choice}}{{choice}}{{else}}<em>{{localize "CHARSEL.GM.NoChoice"}}</em>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="cs-cards">
+    {{#each cards}}
+    <article class="cs-card {{#if holderName}}cs-selected{{/if}}">
+      <img src="{{img}}" alt="{{name}}">
+      <div class="cs-card-body">
+        <h3>{{name}}</h3>
+        <p class="cs-desc">{{description}}</p>
+        {{#if holderName}}<p class="cs-holder">{{localize "CHARSEL.GM.ChosenBy" name=holderName}}</p>{{/if}}
+      </div>
+      <div class="cs-card-actions">
+        <button type="button" data-action="viewSheet" data-actor-id="{{actorId}}"><i class="fa-solid fa-file-lines"></i> {{localize "CHARSEL.Player.ViewSheet"}}</button>
+      </div>
+    </article>
+    {{/each}}
+  </div>
+
+  <footer class="cs-footer">
+    <button type="button" data-action="conclude"><i class="fa-solid fa-flag-checkered"></i> {{localize "CHARSEL.GM.Conclude"}}</button>
+    <button type="button" data-action="cancel"><i class="fa-solid fa-ban"></i> {{localize "CHARSEL.GM.Cancel"}}</button>
+  </footer>
+</section>

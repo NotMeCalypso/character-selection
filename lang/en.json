@@ -1,0 +1,62 @@
+{
+  "CHARSEL": {
+    "Button": "Character Selection",
+    "Config": {
+      "Title": "Character Selection: Setup",
+      "Hint": "Choose which characters players can pick from and write a short description for each. Drag actors here from the sidebar or use the list below.",
+      "Empty": "No characters added yet.",
+      "DescriptionPlaceholder": "Short description players will see…",
+      "Add": "Add",
+      "Remove": "Remove",
+      "Save": "Save",
+      "Start": "Save & Start Selection",
+      "Missing": "(missing actor)",
+      "InProgress": "A selection is currently in progress. Setup is locked until it is concluded or cancelled.",
+      "OpenControl": "Open Control Window"
+    },
+    "GM": {
+      "Title": "Character Selection: In Progress",
+      "Players": "Players",
+      "NoChoice": "no choice yet",
+      "ChosenBy": "Chosen by {name}",
+      "Conclude": "Conclude Selection",
+      "ConcludeConfirm": "Assign each chosen character to the player who picked it and end the selection?",
+      "ConcludePending": "These players have not chosen: {names}.",
+      "Cancel": "Cancel Selection",
+      "CancelConfirm": "End the selection without assigning any characters?"
+    },
+    "Player": {
+      "Title": "Choose Your Character",
+      "Intro": "Look at the sheets, then pick a character. You can change your mind until the GM concludes the selection.",
+      "ViewSheet": "View Sheet",
+      "Select": "Select",
+      "Deselect": "Selected (click to undo)",
+      "TakenBy": "Chosen by {name}",
+      "Empty": "No characters available."
+    },
+    "Notify": {
+      "NoCharacters": "Add at least one character first.",
+      "Saved": "Character selection setup saved.",
+      "Concluded": "Character selection concluded.",
+      "Ended": "The character selection has ended.",
+      "NotActive": "There is no character selection in progress.",
+      "NoGM": "No GM is connected to process your choice.",
+      "Taken": "Someone else just picked that character.",
+      "ImportFirst": "Import that actor into the world first."
+    },
+    "Theme": {
+      "Label": "Theme",
+      "default": "Default (Foundry)",
+      "fantasy": "Fantasy",
+      "scifi": "Sci-Fi",
+      "cyberpunk": "Cyberpunk",
+      "fighting": "Fighting Game",
+      "jrpg": "JRPG",
+      "retro": "Retro 8-bit"
+    },
+    "Settings": {
+      "ThemeName": "Character Selection Theme",
+      "ThemeHint": "Visual style of the character selection windows. Applies to all players."
+    }
+  }
+}
